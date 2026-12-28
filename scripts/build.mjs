@@ -15,3 +15,6 @@ const icons={...files('packages/icons'),...Object.fromEntries(Object.keys(paths)
 const ui={...files('packages'),...files('assets'),...icons}
 for(const [name,entries] of Object.entries({tokens,icons,ui,form:{...ui,...files('apps'),...files('examples'),...files('index.html'),...Object.assign({},...readdirSync('.').filter(x=>x.endsWith('.md')).map(files))}}))
  writeFileSync('dist/downloads/jit-'+name+'-0.1.0.zip',zipSync({...basic,...entries}))
+// Keep a single CSS entry in the deployed guide. This also avoids nested-import URL resolution errors in audit tools.
+const sheet=path=>readFileSync(path,'utf8').replace(/^@import .*$/gm,'')
+writeFileSync('dist/apps/docs/site.css',['assets/fonts/fonts.css','packages/tokens/tokens.css','packages/motion/motion.css','packages/ui/ui.css','apps/docs/site.css'].map(sheet).join('\n').replaceAll('url("./JITSans','url("../../assets/fonts/JITSans'))

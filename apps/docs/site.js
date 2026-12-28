@@ -53,7 +53,7 @@ function search(){
  const input=q('#search input'),results=q('.results')
  const filter=()=>results.innerHTML=[...pages,...names.map(n=>['playground/'+n,'grid',n,n])].filter(row=>row.join(' ').toLowerCase().includes(input.value.toLowerCase())).map(([k,i,a,b])=>`<a href="#${k}">${icon(i)} ${t(a,b)}</a>`).join('')||t('검색 결과 없음','No results')
  input.oninput=filter;filter()
- input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)results.querySelector('a')?.click()}
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();results.querySelector('a')?.click()}}
  dialog.onclick=e=>{if(e.target.closest('button,a'))dialog.close()}
  dialog.showModal()
 }

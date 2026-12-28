@@ -13,7 +13,7 @@ async function run(engine){
  const page=await browser.newPage({viewport:{width:1366,height:920}})
  page.setDefaultTimeout(4500)
  page.on('pageerror',e=>errors.push(e.message))
- page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.request().resourceType()+':'+r.url())})
  const q=s=>page.locator(s)
  const go=async id=>{await page.goto(url+'#'+id);await q('.page.'+id).waitFor();await page.evaluate(()=>document.fonts.ready)}
  const axe=async (name,scope='body')=>{
@@ -64,7 +64,7 @@ async function run(engine){
  await page.emulateMedia({reducedMotion:'reduce'})
  await q('#reduce').uncheck()
  assert.equal(await q('#sample').evaluate(el=>getComputedStyle(el).animationName),'none')
- await go('playground')
+ await go('playground'); console.log('language',await q('html').getAttribute('lang'))
  const pick=n=>q('#kind').selectOption({label:n})
  for(const n of names){
  await pick(n)
