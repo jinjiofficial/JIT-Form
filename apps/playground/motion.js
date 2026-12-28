@@ -1,5 +1,5 @@
 import {frames,motionCSS} from '../../packages/motion/index.js'
-import {tokens} from '../../packages/tokens/source.mjs'
+import {tokens} from '../../packages/tokens/source.js'
 const curves=tokens.primitive.easing
 export function motionLab(t){
  return `<section class="lab"><div class="lab-view">

@@ -21,7 +21,7 @@ button:active,.btn:active,.pressed{transform:scale(var(--jf-press-scale))}
 a{color:inherit;text-underline-offset:3px}
 .row,.btn,.badge,.status,.jf li{display:flex;align-items:center;flex-wrap:wrap;gap:var(--g)}
 .btn,.badge,.status,.jf .choices button{display:inline-flex;justify-content:center;align-items:center;gap:var(--s);min-height:var(--h);min-width:var(--h);padding:0 var(--jf-control-pad);border:1px solid var(--jf-color-strong);border-radius:var(--r);font-weight:500;text-decoration:none}
-.btn:has(svg:only-child){padding-inline:var(--s)}
+.btn[aria-label]:has(svg:only-child){padding-inline:var(--s)}
 svg{flex:none;vertical-align:middle}
 .btn.primary,.btn.danger,.btn.secondary,.btn.ghost,.jf .choices button{border-color:transparent}
 .btn.primary{color:var(--jf-color-on-accent);background:var(--brand)}
