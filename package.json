@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/server.mjs",
-    "test": "node tests/check.mjs && node tests/browser.mjs",
+    "test": "node tests/check.mjs && node tests/browser.mjs && node tests/probe.mjs",
     "packaging": "node scripts/package.mjs"
   },
   "devDependencies": {
