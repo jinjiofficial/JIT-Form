@@ -21,7 +21,7 @@ export function component(name,lang='ko'){
  const items=['JIT VAULT','JIT FORGE','JITOS']
  const list=items.map(x=>`<li>${i('folder')} ${x}</li>`).join('')
  const title=t('자동 저장','Auto save')
- const overlay=name==='Modal'
+
  const examples={
  'Primary Button':b(save,'primary'),'Secondary Button':b(edit,'secondary'),'Outline Button':b(cancel),'Ghost Button':b(more,'ghost'),
  'Destructive Button':b(del,'danger'),'Icon Button':b(i('add'),'','notify',t('추가','Add')),
@@ -50,7 +50,7 @@ export function component(name,lang='ko'){
  Toolbar:`<div class="row" role="toolbar" aria-label="${edit}">${b(i('save'),'ghost','notify',save)}${b(i('edit'),'ghost','notify',edit)}${b(i('delete'),'ghost','notify',del)}</div>`,
  'Status Bar':`<div role="status" class="status">${i('success',12)} ${ready} · UTF-8 · Ln 6</div>`,
  'Window Title Bar':`<div class="window"><div class="row titlebar">JIT FORM ${['minimize','maximize','close'].map((x,j)=>b(i(x,12),'ghost',x,[t('최소화','Minimize'),t('최대화','Maximize'),t('닫기','Close')][j])).join('')}</div><p>${ready}</p></div>${b(i('restore'),'restore','restore',t('복원','Restore'))}`,
- Tooltip:`<div class="tip">${b(i('save'),'','notify',save)}<span role="tooltip">${save} · Ctrl S</span></div>`,
+ Tooltip:`<div class="tip">${b(i('save'),'','notify',save)}<span role="tooltip">${save}</span></div>`,
  Popover:b(i('information')+more,'','menu')+`<div class="floating" hidden>JIT FORM<br>v0.1.0</div>`,
  Dialog:b(t('대화상자','Open dialog'),'','dialog')+`<dialog aria-label="${heading}">${field(heading,'text','JIT FORM')}${b(ok,'primary','dismiss')}</dialog>`,
  Modal:b(del,'danger','modal')+`<dialog aria-label="${del}"><strong>${t('예시 파일을 삭제할까요?','Delete sample file?')}</strong><p>${file}</p><div class="row">${b(cancel,'','dismiss')}${b(del,'danger','confirm')}</div></dialog>`,
@@ -94,8 +94,8 @@ export function mount(root=document){
  if(tab)q('[role=tabpanel]').textContent=btn.textContent
  break}
  case 'expand':{const fold=q('.fold');fold.inert=!fold.inert;btn.setAttribute('aria-expanded',!fold.inert);break}
- case 'modal':q('dialog').showModal();break
- case 'dialog':q('dialog').show();break
+ case 'modal':btn.focus();q('dialog').showModal();break
+ case 'dialog':btn.focus();q('dialog').show();break
  case 'confirm':announce()
  case 'dismiss':q('dialog').close();break
  case 'progress':q('progress').value=(q('progress').value+12)%108;break
